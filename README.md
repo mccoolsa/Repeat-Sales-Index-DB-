@@ -18,16 +18,16 @@ Jobs, MLflow, Databricks Apps, AI/BI dashboards), and identically on a laptop wi
 
 | | |
 |---|---|
-| Register rows → index-eligible sales (Donegal) | **21,484 → 19,545** |
-| Repeat-sale pairs used by the index | **1,224** pairs from 1,113 homes |
-| Property-link precision, from 260 hand-labelled pairs | **98.0%** (95% CI 95.6 to 99.7%), recall 75% |
-| Donegal index, 2026 (2015 = 100) | **255.1** (95% CI 228.7 to 283.3, provisional) |
+| Register rows → index-eligible sales (Donegal) | **21,759 → 19,781** |
+| Repeat-sale pairs used by the index | **1,259** pairs from 1,143 homes |
+| Property-link precision, from 260 hand-labelled pairs | **98.0%** (95% CI 95.7 to 99.7%), recall 75% |
+| Donegal index, 2025 (2015 = 100) | **242.3** (95% CI 219.7 to 266.4); 2026 provisional at 257.0 |
 | Year-on-year growth vs the official CSO regional index | **+0.3 pp** average bias over published years |
-| Out-of-sample price error, test sales 2023 to 2025 | **25.6%** median, vs 26.7% with the CSO national index and 37.8% unadjusted |
+| Out-of-sample price error, test sales 2023 to 2025 | **25.4%** median, vs 26.7% with the CSO national index and 37.8% unadjusted |
 | 90% prediction interval coverage on test sales | 85.6 to 88.0% by holding period |
 | Full monthly refresh on serverless | about 10 minutes, 11 tasks |
 
-Current release: `rel-57ed44641cde` (published, register to 2 October 2026), identical on Databricks and locally.
+Current release: `rel-3dd27c437c3f` (published 9 December 2026, register to 26 November 2026), identical on Databricks and locally.
 
 ![Backtest: median absolute error against baselines, and 90% interval coverage by holding period](docs/images/backtest.png)
 
@@ -66,7 +66,7 @@ flowchart LR
    occurrence (exact duplicate rows are kept, not silently dropped). Each snapshot is
    reconciled against the previous one and only promoted if it passes checks, and the stored
    table can be rebuilt byte-identically from the saved file.
-2. **Clean with an audit trail.** Every one of the 21,484 rows ends in exactly one state:
+2. **Clean with an audit trail.** Every one of the 21,759 rows ends in exactly one state:
    eligible, excluded or pending review, each with a reason code. VAT-exclusive new-build
    prices are adjusted with date-effective rules, and bulk "many units for one price" filings
    are held back.
@@ -116,6 +116,7 @@ Local pipeline (DuckDB). The register is public: download `PPR-ALL.zip` from the
 ```bash
 python jobs/ingest_ppr.py --target local --profile donegal --saved data/raw/ppr/<date>
 python jobs/run_pipeline.py --profile donegal --start clean     # clean ... publish
+python jobs/show_index.py --profile donegal                     # print the published index
 RSI_LOCAL_DUCKDB=data/warehouse/donegal.duckdb streamlit run app/lookup/app.py
 ```
 
@@ -127,6 +128,10 @@ databricks bundle deploy -t donegal
 databricks bundle run ingest_ppr -t donegal     # full refresh, 11 tasks
 databricks bundle run lookup -t donegal         # start the lookup app
 ```
+
+To rebuild locally from exactly the register the Databricks job downloaded (same snapshot,
+same release ID): `python jobs/pull_snapshot.py --profile donegal`, then the two local
+pipeline commands above with `--saved data/raw/ppr/<date>`.
 
 ## Repository
 
@@ -146,7 +151,7 @@ tests/             unit, property and integration tests (DuckDB stands in for De
 |---|---|
 | [Methodology](docs/methodology.md) | Method, evidence and limitations in one place |
 | [Decision log](docs/decisions.md) | 31 recorded decisions with their evidence |
-| [Release report (PDF)](docs/donegal_release_rel-57ed44641cde.pdf) | Published index, worked examples, evidence |
+| [Release report (PDF)](docs/donegal_release_rel-3dd27c437c3f.pdf) | Published index, worked examples, evidence |
 | [Project brief (PDF)](docs/project_brief.pdf) | 10-page overview |
 | [User guide](docs/user_guide.md) | Who it is for and how to read a result |
 | Stage reports | [source audit](docs/source_audit.md) · [quality](docs/quality_report.md) · [addresses](docs/address_report.md) · [linkage](docs/linkage_report.md) · [pairs](docs/pairs_report.md) · [index](docs/index_report.md) · [uncertainty](docs/uncertainty_report.md) · [validation](docs/validation_report.md) · [backtest](docs/backtest_report.md) |
