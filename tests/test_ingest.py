@@ -56,8 +56,12 @@ def csv_bytes(rows, terminate=True):
 
 def zip_bytes(member: bytes, name="PPR-ALL.csv"):
     buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr(name, member)
+    # A fixed entry timestamp keeps the archive bytes (and so its hash) independent of the
+    # wall clock; writestr(name, ...) would stamp the current time at 2-second resolution.
+    info = zipfile.ZipInfo(name, date_time=(2026, 10, 6, 13, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr(info, member)
     return buf.getvalue()
 
 
