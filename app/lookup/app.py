@@ -131,7 +131,8 @@ if hits.empty:
 if len(hits) > 1:
     st.caption(f"{len(hits)} candidate properties. Search similarity is not identity: "
                "choose the right one.")
-labels = [f"{r.address} · {r.locality_name or 'no town assigned'} · {r.sales} sale"
+labels = [f"{r.address} · {r.locality_name if pd.notna(r.locality_name) else 'no town assigned'}"
+          f" · {r.sales} sale"
           f"{'s' if r.sales > 1 else ''} · last {str(r.last_sale)[:10]}"
           for r in hits.itertuples()]
 choice = st.selectbox("Property", range(len(hits)), format_func=lambda i: labels[i])

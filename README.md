@@ -18,16 +18,16 @@ Jobs, MLflow, Databricks Apps, AI/BI dashboards), and identically on a laptop wi
 
 | | |
 |---|---|
-| Register rows → index-eligible sales (Donegal) | **21,759 → 19,781** |
-| Repeat-sale pairs used by the index | **1,259** pairs from 1,143 homes |
+| Register rows → index-eligible sales (Donegal) | **21,790 → 19,807** |
+| Repeat-sale pairs used by the index | **1,263** pairs from 1,146 homes |
 | Property-link precision, from 260 hand-labelled pairs | **98.0%** (95% CI 95.7 to 99.7%), recall 75% |
-| Donegal index, 2025 (2015 = 100) | **242.3** (95% CI 219.7 to 266.4); 2026 provisional at 257.0 |
+| Donegal index, 2025 (2015 = 100) | **242.2** (95% CI 220.2 to 267.8); 2026 provisional at 258.7 |
 | Year-on-year growth vs the official CSO regional index | **+0.3 pp** average bias over published years |
 | Out-of-sample price error, test sales 2023 to 2025 | **25.4%** median, vs 26.7% with the CSO national index and 37.8% unadjusted |
 | 90% prediction interval coverage on test sales | 85.6 to 88.0% by holding period |
 | Full monthly refresh on serverless | about 10 minutes, 11 tasks |
 
-Current release: `rel-3dd27c437c3f` (published 9 December 2026, register to 26 November 2026), identical on Databricks and locally.
+Current release: `rel-960fcc2a8cee` (published 10 December 2026, register to 4 December 2026), identical on Databricks and locally.
 
 ![Backtest: median absolute error against baselines, and 90% interval coverage by holding period](docs/images/backtest.png)
 
@@ -66,7 +66,7 @@ flowchart LR
    occurrence (exact duplicate rows are kept, not silently dropped). Each snapshot is
    reconciled against the previous one and only promoted if it passes checks, and the stored
    table can be rebuilt byte-identically from the saved file.
-2. **Clean with an audit trail.** Every one of the 21,759 rows ends in exactly one state:
+2. **Clean with an audit trail.** Every one of the 21,790 rows ends in exactly one state:
    eligible, excluded or pending review, each with a reason code. VAT-exclusive new-build
    prices are adjusted with date-effective rules, and bulk "many units for one price" filings
    are held back.
@@ -151,7 +151,7 @@ tests/             unit, property and integration tests (DuckDB stands in for De
 |---|---|
 | [Methodology](docs/methodology.md) | Method, evidence and limitations in one place |
 | [Decision log](docs/decisions.md) | 31 recorded decisions with their evidence |
-| [Release report (PDF)](docs/donegal_release_rel-3dd27c437c3f.pdf) | Published index, worked examples, evidence |
+| [Release report (PDF)](docs/donegal_release_rel-960fcc2a8cee.pdf) | Published index, worked examples, evidence |
 | [Project brief (PDF)](docs/project_brief.pdf) | 10-page overview |
 | [User guide](docs/user_guide.md) | Who it is for and how to read a result |
 | Stage reports | [source audit](docs/source_audit.md) · [quality](docs/quality_report.md) · [addresses](docs/address_report.md) · [linkage](docs/linkage_report.md) · [pairs](docs/pairs_report.md) · [index](docs/index_report.md) · [uncertainty](docs/uncertainty_report.md) · [validation](docs/validation_report.md) · [backtest](docs/backtest_report.md) |
